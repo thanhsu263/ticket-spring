@@ -1,0 +1,60 @@
+# ---------- Secrets (never commit) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# ---------- Claude Code local settings ----------
+.claude/settings.local.json
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- IDE / editors ----------
+.idea/
+*.iml
+*.iws
+.vscode/
+!.vscode/extensions.json
+*.swp
+*~
+
+# ---------- Java / Spring Boot (backend/) ----------
+target/
+build/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# ---------- Node / React / Vite (frontend/) ----------
+node_modules/
+dist/
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Load test output (loadtest/) ----------
+loadtest/**/results/
+loadtest/**/target/
+
+# ---------- Local Docker data ----------
+.docker-data/
+volumes/
+
+# ---------- draw.io backups ----------
+*.drawio.bkp
+*.drawio.dtmp
+.$*.bkp
+.$*.dtmp
