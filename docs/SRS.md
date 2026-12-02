@@ -1,4 +1,4 @@
-# High-Load Event Ticketing System (working title) — Software Requirements Specification
+# TixLatch — Software Requirements Specification
 
 | | |
 |---|---|
@@ -6,13 +6,14 @@
 | Status | Draft |
 | Authors | Member A, Member B |
 | Last updated | 2026-12-02 |
-| Repository | [thanhsu263/ticket-spring](https://github.com/thanhsu263/ticket-spring) (public) |
+| Repository | [thanhsu263/tix-latch](https://github.com/thanhsu263/tix-latch) (public) |
 
 ## Record of Changes
 
 | Date | Version | Author | Change |
 |---|---|---|---|
-| 2026-12-02 | 0.1 | Member A (AI-assisted) | Recorded the technology stack and public repository decision from [OI-11](https://github.com/thanhsu263/ticket-spring/issues/11). |
+| 2026-12-02 | 0.1 | Member A (AI-assisted) | Recorded the TixLatch name and repository URL from [OI-10](https://github.com/thanhsu263/tix-latch/issues/10). |
+| 2026-12-02 | 0.1 | Member A (AI-assisted) | Recorded the technology stack and public repository decision from [OI-11](https://github.com/thanhsu263/tix-latch/issues/11). |
 | 2026-12-01 | 0.1 | Member A, Member B (AI-assisted draft) | Initial draft |
 
 ## Table of Contents
@@ -1274,7 +1275,6 @@ Owner "A" or "B" follows the task split in the implementation plan. "Decide by" 
 | OI-07 | Rate-limit thresholds per IP and per account, and the p95 target for S4. | Numbers to set after the first load test. | A | Before week 5 (limits), week 6 (p95) |
 | OI-08 | Must an Organizer be approved by an Admin before publishing (BR-02)? | A: yes, as BR-02 states. B: no; approval only gates something else. C: no approval at all. | A + B | Week 1 |
 | OI-09 | Is VNPay sandbox in the MVP, or only the mock gateway? | A: both. B: mock only; VNPay later. | A + B | Before week 3 |
-| OI-10 | Project name, which also sets the repository URL. | Team chooses; check GitHub and Google for clashes. | A + B | Week 1 |
 | OI-12 | Waiting-room details: can Buyers join before `sale_starts_at`? Does a Buyer who rejoins keep the original position? Is a pass token bound to the Buyer who received it? | Join: A only when `ON_SALE`; B from publish time. Rejoin: A keep position; B move to end. Binding: A bound to Buyer; B bearer token. | A | Before week 5 |
 | OI-13 | Event timing: what moves an event to `ENDED` (sale end time, Organizer action, event start time)? Can a `PAUSED` event end? Can it be resumed after the sale end time? What is the maximum delay of SF-01 after `sale_starts_at`? | ENDED: A Scheduler at `sale_ends_at`; B Organizer action; C both. Delay: a number in seconds. | B | Before week 2 |
 | OI-14 | Publish checks and edits after publish: date order rules (sale start < sale end ≤ event start?), at least one ticket type, which fields can change after publish, price changes, publishing after `sale_starts_at` has passed. | Rule set to agree. | B | Before week 2 |
