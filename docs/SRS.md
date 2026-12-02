@@ -13,6 +13,7 @@
 | Date | Version | Author | Change |
 |---|---|---|---|
 | 2026-12-02 | 0.1 | Member A (AI-assisted) | Confirmed BR-02 in [OI-08](https://github.com/thanhsu263/tix-latch/issues/8). An Admin must approve an Organizer before the Organizer can publish an event. |
+| 2026-12-02 | 0.1 | Member A (AI-assisted) | Confirmed the use case priorities in [OI-29](https://github.com/thanhsu263/tix-latch/issues/29). Moved UC-17 to Must and UC-14 to Should. Clarified the four-week fallback for UC-05. |
 | 2026-12-01 | 0.1 | Member A, Member B (AI-assisted draft) | Initial draft |
 
 ## Table of Contents
@@ -214,7 +215,9 @@ Figure 2 shows the use cases grouped by actor. The Scheduler does not appear; it
 
 *Figure 2. Use case diagram*
 
-Priority follows the 4-week fallback in the implementation plan: use cases it drops are "Should". The team must confirm this (OI-29).
+The eight-week MVP includes all use cases in the table. The four-week fallback keeps Must use cases and can defer Should use cases. Organizer approval (UC-17) stays in the fallback because BR-02 requires it before publishing.
+
+The detailed use cases describe the eight-week MVP. In the four-week fallback, Buyers can reserve tickets directly (UC-05), subject to rate limits, while the waiting room (UC-04) is deferred. The full MVP requires a waiting-room pass under BR-05.
 
 | ID | Use Case | Primary Actor | Priority | Release |
 |---|---|---|---|---|
@@ -231,10 +234,10 @@ Priority follows the 4-week fallback in the implementation plan: use cases it dr
 | UC-11 | Create and edit an event | Organizer | Must | MVP |
 | UC-12 | Publish, pause and resume ticket sales | Organizer | Must | MVP |
 | UC-13 | Monitor sales in real time | Organizer | Should | MVP |
-| UC-14 | Export the buyer list | Organizer | Must | MVP |
+| UC-14 | Export the buyer list | Organizer | Should | MVP |
 | UC-15 | Assign check-in staff | Organizer | Must | MVP |
 | UC-16 | Check in a ticket | Check-in Staff | Must | MVP |
-| UC-17 | Approve an organizer | Admin | Should | MVP |
+| UC-17 | Approve an organizer | Admin | Must | MVP |
 | UC-18 | Lock a user account | Admin | Should | MVP |
 | UC-19 | View system health | Admin | Should | MVP |
 
@@ -1290,6 +1293,5 @@ Owner "A" or "B" follows the task split in the implementation plan. "Decide by" 
 | OI-26 | Password policy and session lifetimes (access token, refresh token). | Minimum length and rules; lifetimes in minutes and days. | B | Week 1 |
 | OI-27 | What does the system health page show? | A: up/down per instance and per dependency (database, cache, broker, Email Service). B: the raw health endpoint output. | B | Before week 6 |
 | OI-28 | A Buyer resends `POST /api/orders` with the same idempotency key but a different selection. | A: return the existing order. B: reject with an error. | A | Before week 3 |
-| OI-29 | Confirm the use case priorities in 3.1 (derived from the plan's 4-week fallback). | Confirm or change. | A + B | Week 1 |
 | OI-30 | If tickets were issued on an earlier attempt but the email failed, does a redelivered `OrderPaid` resend the email? | A: yes; email sending is tracked separately from ticket issuing. B: no; the Buyer sees tickets in "My tickets". | B | Before week 4 |
 | OI-31 | Which SMTP provider does the online demo use? | A free-tier provider to choose. | B | Before week 7 |
