@@ -12,6 +12,7 @@
 
 | Date | Version | Author | Change |
 |---|---|---|---|
+| 2026-12-02 | 0.1 | Member A (AI-assisted) | Confirmed BR-02 in [OI-08](https://github.com/thanhsu263/tix-latch/issues/8). An Admin must approve an Organizer before the Organizer can publish an event. |
 | 2026-12-02 | 0.1 | Member A (AI-assisted) | Confirmed the use case priorities in [OI-29](https://github.com/thanhsu263/tix-latch/issues/29). Moved UC-17 to Must and UC-14 to Should. Clarified the four-week fallback for UC-05. |
 | 2026-12-01 | 0.1 | Member A, Member B (AI-assisted draft) | Initial draft |
 
@@ -649,7 +650,7 @@ Handling of an amount that differs from the order total is open (OI-16).
 
 **Exceptions**
 - CE1, CE2 apply.
-- **E1 — Organizer not approved:** the system returns `ORGANIZER_NOT_APPROVED`. This rule awaits confirmation (OI-08).
+- **E1 — Organizer not approved:** the system returns `ORGANIZER_NOT_APPROVED` (BR-02).
 - **E2 — Wrong event status:** the requested change is not allowed from the current status (4.2.2). The system returns `EVENT_INVALID_STATE`.
 - **E3 — Event not found:** the system returns `EVENT_NOT_FOUND`.
 
@@ -993,7 +994,7 @@ stateDiagram-v2
 | From | Event | Guard | To | Side effects |
 |---|---|---|---|---|
 | (none) | Organizer creates event (UC-11) | Organizer signed in | `DRAFT` | None |
-| `DRAFT` | Organizer publishes (UC-12) | Organizer approved (BR-02, OI-08); other checks TBD (OI-14) | `PUBLISHED` | Event becomes publicly visible |
+| `DRAFT` | Organizer publishes (UC-12) | Organizer approved (BR-02). Other publish checks are TBD (OI-14). | `PUBLISHED` | Event becomes publicly visible |
 | `PUBLISHED` | Sale start time reached (SF-01) | Now ≥ `sale_starts_at` | `ON_SALE` | Load remaining quantities into the inventory cache |
 | `ON_SALE` | Organizer pauses (UC-12) | None | `PAUSED` | New orders rejected (BR-03); existing holds per OI-01 |
 | `PAUSED` | Organizer resumes (UC-12) | TBD (OI-13) | `ON_SALE` | New orders accepted |
@@ -1170,7 +1171,7 @@ Category codes: COR (correctness, section 5), PERF, CAP, AVL, SEC, OBS, MNT, USE
 | ID | Rule | Rationale | Referenced by |
 |---|---|---|---|
 | BR-01 | A `LOCKED` account must not be able to sign in or place orders. | Lets the Admin stop abusive accounts (MC-02). | UC-03, UC-05, UC-18 |
-| BR-02 | An Organizer must be approved by an Admin before publishing an event. **Inferred from the plan; awaiting confirmation (OI-08).** | Stops fake organizers from selling tickets. | UC-10, UC-12, UC-17 |
+| BR-02 | An Admin must approve an Organizer before the Organizer can publish an event. | Stops fake organizers from selling tickets. | UC-10, UC-12, UC-17 |
 | BR-03 | An order must be placed only when the event is `ON_SALE`. | Sales happen only inside the sale window and not while paused. | UC-05, UC-12, SF-01 |
 | BR-04 | A Buyer must hold or buy at most `max_per_user` tickets per event, summed over all ticket types. Held tickets count toward the limit. Parameter: `max_per_user`, set per event by the Organizer. | Limits hoarding by one account (MC-02). | UC-05, UC-11 |
 | BR-05 | A Buyer must present a valid pass token for the event to place an order. A pass token is valid for 10 minutes after it is issued. Parameter: `waiting-room.pass-ttl` = 10 min. | Only admitted Buyers reach the order step (MC-06). | UC-04, UC-05, SF-02 |
@@ -1272,7 +1273,6 @@ Owner "A" or "B" follows the task split in the implementation plan. "Decide by" 
 | OI-05 | Can the Organizer change ticket quantities after sales open? | A: no. B: increase only. C: increase, or decrease down to the reserved quantity. | B | Before week 2 |
 | OI-06 | Does registration require email verification? | A: no. B: yes, before the first order. C: yes, before sign-in. | B | Week 1 |
 | OI-07 | Rate-limit thresholds per IP and per account, and the p95 target for S4. | Numbers to set after the first load test. | A | Before week 5 (limits), week 6 (p95) |
-| OI-08 | Must an Organizer be approved by an Admin before publishing (BR-02)? | A: yes, as BR-02 states. B: no; approval only gates something else. C: no approval at all. | A + B | Week 1 |
 | OI-09 | Is VNPay sandbox in the MVP, or only the mock gateway? | A: both. B: mock only; VNPay later. | A + B | Before week 3 |
 | OI-10 | Project name, which also sets the repository URL. | Team chooses; check GitHub and Google for clashes. | A + B | Week 1 |
 | OI-11 | Week-1 technology decisions: Java version, Spring Boot version, message broker, frontend stack, repository visibility. | Proposed: Java 25 LTS, Spring Boot 4.x, RabbitMQ, React + Vite + TypeScript, public repo. | A + B | Week 1 |
